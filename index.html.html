@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Savras — Save Food. Feed People. Regenerate the Planet.</title>
+<meta name="description" content="Savras, founded by Anish Chandra, is a smart platform that prevents food waste with AI, redistributes edible surplus to people in need, and recycles unavoidable waste into compost, biogas and energy.">
+<meta property="og:title" content="Savras — The Food Loop">
+<meta property="og:description" content="Prevent. Redistribute. Recycle. A smart platform that turns food waste into value. Founded by Anish Chandra.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://savras.site">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link rel="preconnect" href="https://images.pexels.com" crossorigin>
+<link rel="preconnect" href="https://thumbs.dreamstime.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#071009;
+    --bg2:#0b1a10;
+    --panel:#0f2416;
+    --line:rgba(200,241,105,.14);
+    --lime:#c8f169;
+    --amber:#ffb35c;
+    --coral:#ff7a59;
+    --ink:#eef5e6;
+    --muted:#9db39b;
+    --serif:"Fraunces",serif;
+    --sans:"Outfit",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--lime);color:#071009}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
+  img{display:block;max-width:100%}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px clamp(20px,5vw,64px);
+    background:rgba(7,16,9,.55);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(200,241,105,.08);
+  }
+  .nav-logo{font-family:var(--serif);font-weight:700;font-size:1.5rem;letter-spacing:.02em;color:var(--lime);text-decoration:none;display:flex;align-items:center;gap:.5rem}
+  .nav-logo .leaf{font-size:1.1rem}
+  .nav-links{display:flex;gap:clamp(14px,2.5vw,34px);align-items:center}
+  .nav-links a{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .25s}
+  .nav-links a:hover{color:var(--lime)}
+  .nav-cta{
+    background:var(--lime);color:#071009!important;font-weight:600;
+    padding:.55rem 1.15rem;border-radius:999px;font-size:.85rem!important;letter-spacing:.06em!important;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,241,105,.3)}
+  @media(max-width:720px){.nav-links a:not(.nav-cta){display:none}}
+
+  /* ---------- HERO ---------- */
+  header{
+    min-height:100svh;
+    position:relative;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:120px clamp(20px,6vw,80px) 60px;
+    overflow:hidden;
+  }
+  .hero-glow{
+    position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(60% 50% at 15% 20%, rgba(200,241,105,.10), transparent 60%),
+      radial-gradient(50% 45% at 85% 80%, rgba(255,179,92,.08), transparent 60%);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,64px);
+    align-items:center;position:relative;z-index:2;
+    max-width:1400px;margin:0 auto;width:100%;
+  }
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+  .kicker{
+    display:inline-flex;align-items:center;gap:.6rem;
+    font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--lime);
+    margin-bottom:1.6rem;
+  }
+  .kicker::before{content:"";width:36px;height:1px;background:var(--lime)}
+  h1{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(3rem,7.5vw,6.2rem);
+    line-height:1.02;
+    letter-spacing:-.02em;
+  }
+  h1 em{font-style:italic;font-weight:400;color:var(--lime)}
+  .hero-sub{
+    margin-top:1.8rem;max-width:34rem;
+    font-size:clamp(1.02rem,1.4vw,1.2rem);color:var(--muted);font-weight:300;
+  }
+  .loop-chips{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2.2rem}
+  .chip{
+    border:1px solid var(--line);border-radius:999px;
+    padding:.55rem 1.15rem;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--ink);display:inline-flex;align-items:center;gap:.5rem;background:rgba(200,241,105,.05);
+  }
+  .chip b{color:var(--lime);font-weight:600}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.4rem;align-items:center}
+  .btn-primary{
+    background:var(--lime);color:#071009;text-decoration:none;font-weight:600;
+    padding:1rem 2rem;border-radius:999px;font-size:1rem;letter-spacing:.02em;
+    display:inline-flex;align-items:center;gap:.6rem;
+    transition:transform .25s,box-shadow .25s;
+  }
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(200,241,105,.35)}
+  .btn-ghost{
+    color:var(--muted);text-decoration:none;font-size:.92rem;letter-spacing:.08em;text-transform:uppercase;
+    border-bottom:1px solid var(--line);padding-bottom:.3rem;transition:color .25s,border-color .25s;
+  }
+  .btn-ghost:hover{color:var(--lime);border-color:var(--lime)}
+
+  .hero-visual{position:relative}
+  .hero-img{
+    border-radius:24px;overflow:hidden;position:relative;
+    box-shadow:0 40px 90px rgba(0,0,0,.55);
+    transform:rotate(2.5deg);
+    border:1px solid rgba(200,241,105,.15);
+  }
+  .hero-img img{width:100%;height:clamp(340px,52vh,560px);object-fit:cover}
+  .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,16,9,.72));}
+  .hero-card{
+    position:absolute;left:-14px;bottom:-26px;z-index:3;
+    background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:1rem 1.3rem;box-shadow:0 20px 50px rgba(0,0,0,.5);
+    transform:rotate(-2deg);
+  }
+  .hero-card .num{font-family:var(--serif);font-size:1.9rem;color:var(--lime);font-weight:600;line-height:1}
+  .hero-card .lbl{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+  @media(max-width:900px){.hero-card{left:10px}}
+
+  .ticker-bar{
+    max-width:1400px;margin:clamp(2.5rem,5vh,4rem) auto 0;position:relative;z-index:2;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:1.1rem 0;display:flex;flex-wrap:wrap;gap:.6rem 2.5rem;align-items:baseline;justify-content:center;
+    text-align:center;
+  }
+  .ticker-bar .t-label{font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+  .ticker-bar .t-val{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.3rem);color:var(--coral);font-weight:600;font-variant-numeric:tabular-nums}
+  .ticker-bar .t-unit{font-size:.8rem;color:var(--muted)}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:clamp(90px,12vh,150px) clamp(20px,6vw,80px);position:relative}
+  .wrap{max-width:1240px;margin:0 auto}
+  .sec-kicker{
+    font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--lime);
+    display:flex;align-items:center;gap:.7rem;margin-bottom:1.4rem;
+  }
+  .sec-kicker::before{content:"";width:36px;height:1px;background:var(--lime)}
+  h2{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(2.1rem,4.5vw,3.6rem);line-height:1.1;letter-spacing:-.015em;
+  }
+  h2 em{font-style:italic;color:var(--lime);font-weight:400}
+  .lede{color:var(--muted);max-width:44rem;margin-top:1.4rem;font-size:clamp(1rem,1.3vw,1.15rem)}
+
+  /* ---------- PROBLEM ---------- */
+  .problem{background:linear-gradient(180deg,var(--bg) 0%, #120b08 100%)}
+  .stat-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:rgba(255,122,89,.16);border:1px solid rgba(255,122,89,.16);
+    border-radius:20px;overflow:hidden;margin-top:3.5rem;
+  }
+  @media(max-width:900px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:#120b08;padding:clamp(1.4rem,3vw,2.4rem)}
+  .stat .n{font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,4vw,3.2rem);color:var(--coral);line-height:1;font-variant-numeric:tabular-nums}
+  .stat .d{margin-top:.8rem;font-size:.92rem;color:var(--muted)}
+  .problem-copy{
+    display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);margin-top:4rem;align-items:center;
+  }
+  @media(max-width:860px){.problem-copy{grid-template-columns:1fr}}
+  .problem-copy p{color:var(--muted);margin-bottom:1.1rem}
+  .problem-img{border-radius:20px;overflow:hidden;border:1px solid rgba(255,122,89,.2);position:relative;transform:rotate(-1.5deg);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  .problem-img img{width:100%;height:clamp(280px,40vh,420px);object-fit:cover}
+  .problem-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(18,11,8,.65))}
+  .problem-img .tag{
+    position:absolute;bottom:16px;left:16px;z-index:2;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    background:rgba(18,11,8,.8);border:1px solid rgba(255,122,89,.35);color:var(--coral);
+    padding:.45rem .9rem;border-radius:999px;
+  }
+  .cause-flow{margin-top:3.5rem;overflow:hidden;white-space:nowrap;border-top:1px solid rgba(255,122,89,.15);border-bottom:1px solid rgba(255,122,89,.15);padding:1.1rem 0}
+  .cause-track{display:inline-flex;gap:3rem;animation:scroll 30s linear infinite;will-change:transform}
+  .cause-flow:hover .cause-track{animation-play-state:paused}
+  .cause-track span{font-size:.9rem;letter-spacing:.16em;text-transform:uppercase;color:var(--coral);display:inline-flex;align-items:center;gap:.8rem}
+  .cause-track span::after{content:"✦";opacity:.5}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- LOOP ---------- */
+  .loop-sec{background:var(--bg2)}
+  .loop-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:center;margin-top:3rem}
+  @media(max-width:920px){.loop-grid{grid-template-columns:1fr}}
+  .loop-svg-wrap{position:relative;max-width:480px;margin:0 auto;width:100%}
+  .loop-svg-wrap svg{width:100%;height:auto;overflow:visible}
+  .loop-node{cursor:default}
+  .loop-node circle{transition:transform .3s;transform-box:fill-box;transform-origin:center}
+  .loop-node:hover circle{transform:scale(1.12)}
+  .spin{transform-origin:210px 210px;animation:spin 40s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .loop-steps{display:flex;flex-direction:column;gap:1rem}
+  .loop-step{
+    border:1px solid var(--line);border-radius:18px;padding:1.4rem 1.6rem;
+    background:rgba(200,241,105,.03);display:flex;gap:1.2rem;align-items:flex-start;
+    transition:border-color .3s, background .3s, transform .3s;
+  }
+  .loop-step:hover{border-color:rgba(200,241,105,.45);background:rgba(200,241,105,.06);transform:translateX(6px)}
+  .loop-step .idx{
+    font-family:var(--serif);font-size:1.15rem;color:#071009;background:var(--lime);
+    width:2.4rem;height:2.4rem;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;font-weight:600;
+  }
+  .loop-step h3{font-family:var(--serif);font-size:1.35rem;font-weight:600;margin-bottom:.35rem}
+  .loop-step p{color:var(--muted);font-size:.95rem}
+
+  /* ---------- PILLARS ---------- */
+  .pillar{
+    display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,70px);align-items:center;
+    padding:clamp(3rem,6vh,5rem) 0;border-bottom:1px solid var(--line);
+  }
+  .pillar:last-of-type{border-bottom:none}
+  @media(max-width:880px){.pillar{grid-template-columns:1fr}}
+  .pillar.flip .pillar-media{order:2}
+  @media(max-width:880px){.pillar.flip .pillar-media{order:0}}
+  .pillar-media{border-radius:22px;overflow:hidden;position:relative;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+  .pillar-media img{width:100%;height:clamp(280px,42vh,440px);object-fit:cover;transition:transform .8s ease}
+  .pillar:hover .pillar-media img{transform:scale(1.05)}
+  .pillar-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(7,16,9,.7))}
+  .pillar-media .pnum{
+    position:absolute;top:18px;left:18px;z-index:2;
+    font-family:var(--serif);font-size:1rem;color:var(--lime);
+    border:1px solid rgba(200,241,105,.4);background:rgba(7,16,9,.7);
+    padding:.4rem 1rem;border-radius:999px;letter-spacing:.18em;text-transform:uppercase;
+  }
+  .pillar-tag{font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;color:var(--lime);margin-bottom:1rem}
+  .pillar h3{font-family:var(--serif);font-size:clamp(1.9rem,3.4vw,2.8rem);font-weight:600;line-height:1.12;margin-bottom:1.1rem}
+  .pillar p{color:var(--muted);margin-bottom:1rem}
+  .feat-list{list-style:none;margin-top:1.4rem;display:grid;gap:.75rem}
+  .feat-list li{display:flex;gap:.8rem;align-items:flex-start;font-size:.96rem;color:var(--ink)}
+  .feat-list li::before{content:"●";color:var(--lime);font-size:.6rem;line-height:2.2;flex-shrink:0}
+
+  /* ---------- DASHBOARD ---------- */
+  .dash-sec{background:linear-gradient(180deg,var(--bg) 0%,#0d1810 100%)}
+  .dash{
+    margin-top:3.5rem;border:1px solid var(--line);border-radius:24px;overflow:hidden;
+    background:var(--panel);box-shadow:0 40px 90px rgba(0,0,0,.5);
+  }
+  .dash-top{
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem;
+    padding:1rem 1.6rem;border-bottom:1px solid var(--line);background:rgba(200,241,105,.04);
+  }
+  .dash-top .dots{display:flex;gap:.45rem}
+  .dash-top .dots i{width:11px;height:11px;border-radius:50%;background:#2a3f2c;display:block}
+  .dash-top .dots i:first-child{background:var(--coral)}
+  .dash-top .dots i:nth-child(2){background:var(--amber)}
+  .dash-top .dots i:last-child{background:var(--lime)}
+  .dash-top .title{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .dash-top .live{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);display:flex;align-items:center;gap:.5rem}
+  .dash-top .live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+  .dash-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+  @media(max-width:820px){.dash-kpis{grid-template-columns:repeat(2,1fr)}}
+  .kpi{background:var(--panel);padding:1.6rem}
+  .kpi .v{font-family:var(--serif);font-size:clamp(1.6rem,2.6vw,2.3rem);font-weight:600;color:var(--lime);font-variant-numeric:tabular-nums}
+  .kpi .l{font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:.4rem}
+  .kpi:nth-child(2) .v{color:var(--amber)}
+  .kpi:nth-child(3) .v{color:var(--coral)}
+  .dash-body{display:grid;grid-template-columns:1.4fr 1fr;gap:1px;background:var(--line)}
+  @media(max-width:820px){.dash-body{grid-template-columns:1fr}}
+  .dash-chart{background:var(--panel);padding:1.6rem;min-height:320px;position:relative}
+  .dash-chart h4, .dash-side h4{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem;font-weight:500}
+  .dash-side{background:var(--panel);padding:1.6rem}
+  .flow-row{display:flex;flex-direction:column;gap:1.1rem}
+  .flow-item .fi-top{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:.45rem}
+  .flow-item .fi-top b{font-weight:500}
+  .flow-item .fi-top span{color:var(--muted)}
+  .bar{height:8px;border-radius:99px;background:rgba(200,241,105,.1);overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--lime),var(--amber));width:0;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+  .points-pill{
+    margin-top:1.6rem;border:1px dashed rgba(200,241,105,.4);border-radius:14px;padding:1rem 1.2rem;
+    display:flex;align-items:center;gap:1rem;background:rgba(200,241,105,.05);
+  }
+  .points-pill .star{font-size:1.5rem}
+  .points-pill b{font-family:var(--serif);font-size:1.3rem;color:var(--lime)}
+  .points-pill span{font-size:.85rem;color:var(--muted)}
+
+  /* ---------- ROADMAP ---------- */
+  .road-sec{background:var(--bg)}
+  .timeline{margin-top:4rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;counter-reset:phase}
+  @media(max-width:880px){.timeline{grid-template-columns:1fr}}
+  .phase{
+    border:1px solid var(--line);border-radius:20px;padding:1.8rem;position:relative;
+    background:rgba(200,241,105,.03);transition:border-color .3s,transform .3s;
+  }
+  .phase:hover{border-color:rgba(200,241,105,.45);transform:translateY(-6px)}
+  .phase .ph{
+    font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--amber);margin-bottom:.9rem;display:block;
+  }
+  .phase h3{font-family:var(--serif);font-size:1.4rem;font-weight:600;margin-bottom:.7rem}
+  .phase p{color:var(--muted);font-size:.93rem}
+  .phase::after{
+    content:"";position:absolute;top:0;left:1.8rem;right:1.8rem;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,var(--lime),transparent);
+  }
+
+  /* ---------- CONCLUSION ---------- */
+  .concl-sec{
+    background:radial-gradient(80% 90% at 50% 0%, rgba(200,241,105,.12), transparent 55%), var(--bg2);
+    text-align:center;
+  }
+  .concl-sec .wrap{max-width:880px}
+  .concl-sec h2{margin-bottom:1.6rem}
+  .concl-sec p.big{color:var(--ink);font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.75}
+  .concl-sec p.big + p.big{margin-top:1.2rem;color:var(--muted);font-size:clamp(.98rem,1.3vw,1.12rem)}
+  .concl-cta{margin-top:3rem;display:flex;flex-wrap:wrap;gap:1.2rem;justify-content:center;align-items:center}
+  .site-link{
+    font-family:var(--serif);font-size:clamp(1.4rem,3vw,2.1rem);color:var(--lime);text-decoration:none;font-weight:600;
+    border-bottom:2px solid rgba(200,241,105,.4);padding-bottom:.2rem;transition:border-color .3s;
+  }
+  .site-link:hover{border-color:var(--lime)}
+  .cta-note{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:1.6rem}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--line);padding:2.4rem clamp(20px,6vw,80px);
+    display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;
+    font-size:.82rem;color:var(--muted);
+  }
+  footer .f-logo{font-family:var(--serif);color:var(--lime);font-weight:600;font-size:1.1rem}
+
+  /* ---------- BRAND FX ---------- */
+  h2 em{
+    font-style:italic;font-weight:400;
+    background:linear-gradient(90deg,var(--lime) 0%,var(--amber) 30%,var(--coral) 55%,var(--lime) 100%);
+    background-size:250% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+    animation:shine 7s linear infinite;
+  }
+  @keyframes shine{to{background-position:250% center}}
+  .nav-logo .grad{
+    background:linear-gradient(90deg,var(--lime),var(--amber));
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  }
+  .founder-pill{margin-top:1.7rem;font-size:.76rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+  .founder-pill .star{color:var(--amber);margin-right:.35rem}
+  .founder-pill b{color:var(--lime);font-weight:600;letter-spacing:.14em}
+
+  /* ---------- TECH ---------- */
+  .tech-sec{background:linear-gradient(180deg,var(--bg2) 0%,var(--bg) 100%)}
+  .tech-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,4vw,64px);margin-top:3rem;align-items:center}
+  @media(max-width:920px){.tech-grid{grid-template-columns:1fr}}
+  .tech-item{display:flex;gap:1.1rem;padding:1.15rem 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .tech-item:last-child{border-bottom:none}
+  .tech-item .ti-icon{
+    width:2.7rem;height:2.7rem;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-size:1.25rem;background:rgba(200,241,105,.08);border:1px solid var(--line);position:relative;
+  }
+  .tech-item .ti-icon::after{content:"";position:absolute;inset:-1px;border-radius:12px;animation:techPulse 3.2s infinite}
+  .tech-item:nth-child(2) .ti-icon::after{animation-delay:.8s}
+  .tech-item:nth-child(3) .ti-icon::after{animation-delay:1.6s}
+  .tech-item:nth-child(4) .ti-icon::after{animation-delay:2.4s}
+  @keyframes techPulse{0%{box-shadow:0 0 0 0 rgba(200,241,105,.4)}70%{box-shadow:0 0 0 14px rgba(200,241,105,0)}100%{box-shadow:0 0 0 0 rgba(200,241,105,0)}}
+  .tech-item h4{font-family:var(--serif);font-size:1.18rem;font-weight:600;margin-bottom:.3rem}
+  .tech-item p{color:var(--muted);font-size:.9rem}
+  .term{
+    background:#060d08;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    box-shadow:0 30px 80px rgba(0,0,0,.6), 0 0 70px rgba(200,241,105,.07);
+  }
+  .term-top{display:flex;align-items:center;gap:.45rem;padding:.85rem 1.1rem;border-bottom:1px solid var(--line);background:rgba(200,241,105,.04)}
+  .term-top i{width:10px;height:10px;border-radius:50%;background:#2a3f2c;display:block}
+  .term-top i:nth-child(1){background:var(--coral)}
+  .term-top i:nth-child(2){background:var(--amber)}
+  .term-top i:nth-child(3){background:var(--lime)}
+  .term-top .t{margin-left:.6rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .term-body{
+    padding:1.3rem 1.4rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.83rem;line-height:2;color:#b8d8a8;min-height:300px;white-space:pre-wrap;word-break:break-word;
+  }
+  .term-body .ln-c{color:var(--lime)}
+  .term-body .ln-w{color:var(--amber)}
+  .cursor{display:inline-block;width:9px;height:1.05em;background:var(--lime);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* ---------- PARTNERS ---------- */
+  .aud-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:3.5rem}
+  @media(max-width:1080px){.aud-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.aud-grid{grid-template-columns:1fr}}
+  .aud{
+    border:1px solid var(--line);border-radius:20px;padding:1.7rem 1.5rem;position:relative;overflow:hidden;
+    background:rgba(200,241,105,.03);
+    transition:transform .35s,border-color .35s,box-shadow .35s;
+    --ac:var(--lime);
+  }
+  .aud::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--ac);transform:scaleX(0);transform-origin:left;transition:transform .45s}
+  .aud:hover{transform:translateY(-8px);box-shadow:0 24px 60px rgba(0,0,0,.45);border-color:var(--ac)}
+  .aud:hover::before{transform:scaleX(1)}
+  .aud .ic{font-size:1.9rem;display:inline-block;transition:transform .35s}
+  .aud:hover .ic{transform:scale(1.2) rotate(-8deg)}
+  .aud .who{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);display:block;margin:.9rem 0 .3rem}
+  .aud h3{font-family:var(--serif);font-size:1.25rem;font-weight:600;margin-bottom:.55rem}
+  .aud p{color:var(--muted);font-size:.88rem;margin-bottom:1rem}
+  .aud ul{list-style:none;display:grid;gap:.5rem}
+  .aud li{font-size:.84rem;color:var(--ink);display:flex;gap:.55rem}
+  .aud li::before{content:"→";color:var(--ac);flex-shrink:0}
+  .aud.a2{--ac:var(--lime)}
+  .aud.a3{--ac:var(--coral)}
+  .aud.a4{--ac:#8fc7ff}
+
+  /* ---------- TECHFEST PROPOSAL ---------- */
+  .fest{overflow:hidden;background:#101e11;isolation:isolate;border-top:1px solid var(--line)}
+  .fest:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(0deg,transparent 0 79px,rgba(200,241,105,.035) 80px),repeating-linear-gradient(90deg,transparent 0 79px,rgba(200,241,105,.035) 80px);mask-image:linear-gradient(black,transparent 75%)}
+  .fest-head{display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:end}
+  .fest h2{font-size:clamp(3rem,7vw,6.6rem);line-height:.99;letter-spacing:-.05em}
+  .fest h2 em{font-weight:500}
+  .fest-side{border-left:2px solid var(--lime);padding-left:1.4rem;color:var(--muted);max-width:29rem}
+  .fest-badge{display:inline-block;margin:2rem 0 0;padding:.6rem 1rem;border:1px solid rgba(200,241,105,.35);border-radius:99px;color:var(--lime);font-size:.72rem;letter-spacing:.17em;text-transform:uppercase}
+  .fest-track{display:grid;grid-template-columns:repeat(3,1fr);margin:5rem 0 3rem;gap:1rem}
+  .fest-step{background:#192b18;border:1px solid var(--line);padding:2rem;min-height:245px;border-radius:18px;transition:transform .35s,border-color .35s}
+  .fest-step:hover{transform:translateY(-7px);border-color:var(--lime)}
+  .fest-step .stage{color:var(--lime);letter-spacing:.2em;font-size:.7rem;text-transform:uppercase}
+  .fest-step h3,.fest-panel h3{font-family:var(--serif);font-size:1.55rem;line-height:1.15;margin:1.2rem 0 .8rem}
+  .fest-step p,.fest-panel p,.fest-panel li{font-size:.93rem;color:#c0d0bb}
+  .fest-panel{border:1px solid var(--line);border-radius:20px;padding:clamp(1.5rem,3vw,2.5rem);background:#0a160c}
+  .fest-panel h3{margin-top:0}
+  .fest-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .fest-panel ul{list-style:none;display:grid;gap:.8rem;margin:1.2rem 0 0}
+  .fest-panel li{display:flex;gap:.6rem}
+  .fest-panel li:before{content:"↗";color:var(--lime)}
+  .fest-callout{margin-top:1rem;background:var(--lime);color:#0a160c;border-radius:20px;padding:clamp(1.5rem,3vw,2.5rem);display:flex;justify-content:space-between;gap:2rem;align-items:center}
+  .fest-callout h3{font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.15}
+  .fest-callout p{max-width:52rem;font-weight:400;margin-top:.6rem}
+  .fest-callout a{flex:none;background:#0a160c;color:var(--lime);text-decoration:none;padding:.9rem 1.3rem;border-radius:99px;font-weight:600}
+  .fest-note{font-size:.79rem;color:#b2c3aa;margin-top:1.2rem}
+  .fest-metrics{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.5rem}
+  .fest-metric{padding:1.2rem;border:1px solid var(--line);border-radius:12px}
+  .fest-metric strong{display:block;color:var(--lime);font-family:var(--serif);font-size:1.2rem}
+  .fest-metric span{font-size:.83rem;color:var(--muted)}
+  @media(max-width:800px){.fest-head,.fest-grid,.fest-track{grid-template-columns:1fr}.fest-track{margin-top:3rem}.fest-callout{align-items:flex-start;flex-direction:column}}
+  @media(prefers-reduced-motion:reduce){h2 em,.founder-card .orbit,body::after,.tech-item .ti-icon::after,.cursor{animation:none!important}*{scroll-behavior:auto!important}}
+  /* ---------- SCROLL PROGRESS ---------- */
+  .scroll-progress{
+    position:fixed;top:0;left:0;height:3px;width:0;z-index:200;
+    background:linear-gradient(90deg,var(--lime),var(--amber),var(--coral));
+    border-radius:0 3px 3px 0;
+  }
+
+  /* ---------- GRAIN ---------- */
+  body::after{
+    content:"";position:fixed;inset:-50%;z-index:150;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    animation:grain 8s steps(10) infinite;
+  }
+  @keyframes grain{
+    0%,100%{transform:translate(0,0)} 20%{transform:translate(-4%,3%)} 40%{transform:translate(3%,-5%)} 60%{transform:translate(-5%,-2%)} 80%{transform:translate(4%,4%)}
+  }
+
+  /* ---------- FOUNDER ---------- */
+  .founder-sec{
+    background:var(--bg);
+    border-top:1px solid var(--line);
+  }
+  .founder-grid{
+    display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,5vw,70px);
+    align-items:center;margin-top:3.2rem;
+  }
+  @media(max-width:760px){.founder-grid{grid-template-columns:1fr;justify-items:center;text-align:center}}
+  .founder-card{position:relative;text-align:center}
+  .founder-mono{
+    width:clamp(150px,20vw,210px);height:clamp(150px,20vw,210px);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-weight:600;font-size:clamp(3rem,6vw,4.6rem);color:#071009;
+    background:conic-gradient(from 120deg, var(--lime), var(--amber), var(--coral), var(--lime));
+    position:relative;box-shadow:0 24px 60px rgba(200,241,105,.18);
+  }
+  .founder-mono::before{content:"AC"}
+  .founder-card .orbit{
+    position:absolute;inset:-14px;border:1px dashed rgba(200,241,105,.35);border-radius:50%;
+    animation:spin 26s linear infinite;
+  }
+  .founder-card .orbit i{
+    position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--lime);
+  }
+  .founder-quote{
+    font-family:var(--serif);font-weight:400;font-style:italic;
+    font-size:clamp(1.35rem,2.6vw,2.05rem);line-height:1.45;color:var(--ink);
+  }
+  .founder-quote b{color:var(--lime);font-weight:600}
+  .founder-meta{margin-top:1.6rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+  @media(max-width:760px){.founder-meta{justify-content:center}}
+  .founder-name{font-size:1.05rem;font-weight:600;letter-spacing:.04em}
+  .founder-role{font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+  .founder-meta .sep{width:1px;height:26px;background:var(--line)}
+  .founder-tag{
+    border:1px solid rgba(200,241,105,.35);color:var(--lime);font-size:.72rem;
+    letter-spacing:.18em;text-transform:uppercase;padding:.4rem .9rem;border-radius:999px;
+  }
+
+  /* ---------- JOIN ---------- */
+  .join-band{
+    margin-top:3rem;border:1px solid var(--line);border-radius:22px;
+    background:linear-gradient(135deg, rgba(200,241,105,.08), rgba(255,179,92,.06));
+    padding:clamp(1.8rem,4vw,2.8rem);
+    display:grid;grid-template-columns:1.1fr .9fr;gap:1.6rem;align-items:center;text-align:left;
+  }
+  @media(max-width:820px){.join-band{grid-template-columns:1fr;text-align:center}}
+  .join-band h3{font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:600;margin-bottom:.5rem}
+  .join-band p{color:var(--muted);font-size:.95rem}
+  .join-form{display:flex;gap:.7rem;flex-wrap:wrap}
+  @media(max-width:480px){.join-form{flex-direction:column}}
+  .join-form input{
+    flex:1;min-width:200px;background:rgba(7,16,9,.6);border:1px solid var(--line);
+    border-radius:999px;padding:1rem 1.4rem;color:var(--ink);font-family:var(--sans);font-size:.95rem;
+  }
+  .join-form input::placeholder{color:var(--muted)}
+  .join-form input:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+  .join-msg{margin-top:.8rem;font-size:.9rem;color:var(--lime);min-height:1.4em}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(34px)}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none}
+    .cause-track,.spin,.dash-top .live::before{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+<style>
+.ha-img-placeholder{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:#f4f4f5;border:1px dashed #d4d4d8;border-radius:8px;color:#71717a;font-size:12px;font-family:system-ui,sans-serif;min-height:80px;padding:16px;box-sizing:border-box;animation:ha-img-pulse 1.5s ease-in-out infinite}
+.ha-img-placeholder.ha-failed{animation:none;opacity:.7}
+@keyframes ha-img-pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@media(prefers-color-scheme:dark){.ha-img-placeholder{background:#27272a;border-color:#3f3f46;color:#a1a1aa}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#top"><span class="leaf">🌿</span> <span class="grad">Savras</span></a>
+  <div class="nav-links">
+    <a href="#problem">Problem</a>
+    <a href="#loop">The Loop</a>
+    <a href="#tech">Technology</a>
+    <a href="#partners">Partners</a>
+    <a href="#impact">Impact</a>
+    <a href="#techfest">Techfest</a>
+    <a href="#founder">Founder</a>
+    <a class="nav-cta" href="#join">Join the Loop</a>
+  </div>
+</nav>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- ================= HERO ================= -->
+<header id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-grid">
+    <div>
+      <span class="kicker">Food Waste → Recycling &amp; Reuse</span>
+      <h1><span class="hl">Save food.</span><br><span class="hl">Feed people.</span><br><em class="hl">Regenerate the planet.</em></h1>
+      <p class="hero-sub">Savras is a smart platform that stops good food from being thrown away, moves edible surplus to the people who need it, and turns unavoidable scraps into compost, biogas and energy.</p>
+      <div class="loop-chips">
+        <span class="chip"><b>01</b> Prevent</span>
+        <span class="chip"><b>02</b> Redistribute</span>
+        <span class="chip"><b>03</b> Recycle</span>
+      </div>
+      <p class="founder-pill"><span class="star">✦</span>Founded &amp; built by <b>Anish Chandra</b></p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#join">Join the food loop →</a>
+        <a class="btn-ghost" href="#loop">See how it works</a>
+        <a class="btn-ghost" href="#techfest">The Techfest idea ↗</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img">
+        <img src="https://images.pexels.com/photos/34622396/pexels-photo-34622396.jpeg?cs=srgb&dl=pexels-vaaridat-34622396.jpg&fm=jpg" alt="Overhead view of a vibrant vegetable market stall" fetchpriority="high" decoding="async">
+      </div>
+      <div class="hero-card">
+        <div class="num">19%</div>
+        <div class="lbl">of food available to consumers wasted in 2022</div>
+      </div>
+    </div>
+  </div>
+  <div class="ticker-bar">
+    <span class="t-label">Illustrative running estimate since you opened this page</span>
+    <span class="t-val" id="ticker">0.0</span>
+    <span class="t-unit">tonnes, based on UNEP’s 2022 average of ≈ 33.3 tonnes per second</span>
+  </div>
+</header>
+
+<!-- ================= PROBLEM ================= -->
+<section class="problem" id="problem">
+  <div class="wrap">
+    <span class="sec-kicker reveal">The Challenge</span>
+    <h2 class="reveal">Too much food never reaches a plate.<br>Let’s <em>change that.</em></h2>
+
+    <div class="stat-grid">
+      <div class="stat reveal"><div class="n" data-count="1.05" data-decimals="2" data-suffix="B">0</div><div class="d">tonnes wasted in retail, food service and households in 2022</div></div>
+      <div class="stat reveal"><div class="n" data-count="783" data-suffix="M">0</div><div class="d">people affected by hunger in 2022, as reported by UNEP</div></div>
+      <div class="stat reveal"><div class="n" data-count="8" data-range="10" data-suffix="%">0</div><div class="d">of global greenhouse gas emissions are linked to food loss and waste</div></div>
+      <div class="stat reveal"><div class="n" data-count="19" data-suffix="%">0</div><div class="d">of food available to consumers was wasted in 2022</div></div>
+    </div>
+
+    <p class="fest-note">Source: <a href="https://www.unep.org/en/news-and-stories/press-release/world-squanders-over-1-billion-meals-day-un-report" target="_blank" rel="noopener noreferrer">UNEP Food Waste Index Report 2024</a>. Food waste estimates include inedible parts; emissions include food loss as well as waste.</p>
+    <div class="problem-copy">
+      <div class="reveal">
+        <p><strong style="color:var(--ink)">Waste happens at every stage.</strong> Poor demand forecasting in stores. Over-buying and forgotten items at home. Surplus piling up at restaurants, caterers and events.</p>
+        <p>Rotting food in landfills releases methane, a greenhouse gas far more potent than CO₂ over the short term. And without simple tools to track, share or reuse leftovers, edible food is binned while hundreds of millions of people sleep hungry.</p>
+        <p style="color:var(--coral)"><strong>Unavoidable waste is equally unmanaged</strong> — peels, grounds and scraps are rarely separated for composting, biogas or animal feed.</p>
+      </div>
+      <div class="problem-img reveal">
+        <img src="https://images.pexels.com/photos/33622710/pexels-photo-33622710.jpeg?cs=srgb&dl=pexels-rumata-33622710.jpg&fm=jpg" alt="Fresh colorful vegetables displayed at a market" loading="lazy" decoding="async">
+        <span class="tag">Perfectly edible · Perfectly wasted</span>
+      </div>
+    </div>
+
+    <div class="cause-flow" aria-hidden="true">
+      <div class="cause-track" id="causeTrack">
+        <span>Over-ordered stock</span><span>Forgotten leftovers</span><span>Event surplus</span><span>Expired items</span><span>Odd-shaped produce rejected</span><span>Plate waste</span><span>Over-prepared portions</span>
+        <span>Over-ordered stock</span><span>Forgotten leftovers</span><span>Event surplus</span><span>Expired items</span><span>Odd-shaped produce rejected</span><span>Plate waste</span><span>Over-prepared portions</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THE LOOP ================= -->
+<section class="loop-sec" id="loop">
+  <div class="wrap">
+    <span class="sec-kicker reveal">Our Solution</span>
+    <h2 class="reveal">One platform.<br><em>One closed loop.</em></h2>
+    <p class="lede reveal">Savras connects restaurants, shops, caterers, NGOs, composters and everyday homes into a single circular system — so no food has a reason to end up in a landfill.</p>
+
+    <div class="loop-grid">
+      <div class="loop-svg-wrap reveal">
+        <svg viewBox="0 0 420 420" role="img" aria-label="Circular diagram: Prevent flows to Redistribute, which flows to Recycle, which loops back to Prevent">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#c8f169"/>
+              <stop offset="50%" stop-color="#ffb35c"/>
+              <stop offset="100%" stop-color="#ff7a59"/>
+            </linearGradient>
+          </defs>
+          <!-- rotating dashed ring -->
+          <g class="spin">
+            <circle cx="210" cy="210" r="150" fill="none" stroke="url(#ringGrad)" stroke-width="2.5" stroke-dasharray="6 12" stroke-linecap="round" opacity=".8"/>
+          </g>
+          <circle cx="210" cy="210" r="150" fill="none" stroke="rgba(200,241,105,.1)" stroke-width="1"/>
+          <!-- center label -->
+          <text x="210" y="196" text-anchor="middle" fill="#c8f169" font-family="Fraunces,serif" font-size="30" font-weight="600">Savras</text>
+          <text x="210" y="222" text-anchor="middle" fill="#9db39b" font-family="Outfit,sans-serif" font-size="12" letter-spacing="3">THE FOOD LOOP</text>
+          <text x="210" y="244" text-anchor="middle" fill="#9db39b" font-family="Outfit,sans-serif" font-size="11" opacity=".7">waste → value → waste → value</text>
+          <!-- nodes -->
+          <g class="loop-node">
+            <circle cx="210" cy="60" r="42" fill="#0f2416" stroke="#c8f169" stroke-width="2"/>
+            <text x="210" y="56" text-anchor="middle" fill="#c8f169" font-size="22">🛡️</text>
+            <text x="210" y="80" text-anchor="middle" fill="#eef5e6" font-family="Outfit,sans-serif" font-size="12.5" font-weight="600">PREVENT</text>
+          </g>
+          <g class="loop-node">
+            <circle cx="60" cy="310" r="42" fill="#0f2416" stroke="#ffb35c" stroke-width="2"/>
+            <text x="60" y="306" text-anchor="middle" fill="#ffb35c" font-size="22">🤝</text>
+            <text x="60" y="330" text-anchor="middle" fill="#eef5e6" font-family="Outfit,sans-serif" font-size="12.5" font-weight="600">REDISTRIBUTE</text>
+          </g>
+          <g class="loop-node">
+            <circle cx="360" cy="310" r="42" fill="#0f2416" stroke="#ff7a59" stroke-width="2"/>
+            <text x="360" y="306" text-anchor="middle" fill="#ff7a59" font-size="22">♻️</text>
+            <text x="360" y="330" text-anchor="middle" fill="#eef5e6" font-family="Outfit,sans-serif" font-size="12.5" font-weight="600">RECYCLE</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="loop-steps">
+        <div class="loop-step reveal">
+          <span class="idx">1</span>
+          <div><h3>Prevent</h3><p>IoT fridge sensors, smart inventory and e-commerce shopping history reveal what's nearing expiry or about to be binned — before it happens.</p></div>
+        </div>
+        <div class="loop-step reveal">
+          <span class="idx">2</span>
+          <div><h3>Redistribute</h3><p>A real-time marketplace matches surplus from restaurants, shops and caterers with nearby NGOs, food banks and customers buying discounted "rescue" meals.</p></div>
+        </div>
+        <div class="loop-step reveal">
+          <span class="idx">3</span>
+          <div><h3>Recycle</h3><p>Inedible waste is sorted and routed to community composting, biogas plants or animal-feed processors — becoming soil, energy and feed instead of methane.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TECHNOLOGY ================= -->
+<section class="tech-sec" id="tech">
+  <div class="wrap">
+    <span class="sec-kicker reveal">Under the Hood</span>
+    <h2 class="reveal">Serious technology,<br><em>designed for a smarter loop.</em></h2>
+    <p class="lede reveal">Savras envisions a connected system: inventory tools, forecasting, matching and route planning can work together to make food rescue easier. The terminal below illustrates a possible workflow.</p>
+
+    <div class="tech-grid">
+      <div>
+        <div class="tech-item reveal">
+          <span class="ti-icon" aria-hidden="true">📡</span>
+          <div><h4>IoT Telemetry</h4><p>Proposed sensor and inventory integrations could help identify food approaching expiry.</p></div>
+        </div>
+        <div class="tech-item reveal">
+          <span class="ti-icon" aria-hidden="true">🧠</span>
+          <div><h4>AI Forecasting Engine</h4><p>Forecasting could use sales history to help stores adjust portions, prices and menus.</p></div>
+        </div>
+        <div class="tech-item reveal">
+          <span class="ti-icon" aria-hidden="true">🗺️</span>
+          <div><h4>Route Optimization</h4><p>Route-planning tools could help volunteers coordinate pickups, with safe storage and transport checked separately.</p></div>
+        </div>
+        <div class="tech-item reveal">
+          <span class="ti-icon" aria-hidden="true">📊</span>
+          <div><h4>Impact Ledger</h4><p>A future dashboard could track verified handovers and waste processed, with emissions estimates based on a transparent method.</p></div>
+        </div>
+      </div>
+
+      <div class="term reveal" role="img" aria-label="Terminal window simulating a live Savras rescue operation">
+        <div class="term-top" aria-hidden="true"><i></i><i></i><i></i><span class="t">savras-engine · illustrative simulation</span></div>
+        <div class="term-body" id="termBody"><span class="cursor" id="termCursor"></span></div><p style="padding:0 1.4rem 1rem;color:#9db39b;font-size:.8rem">Illustrative concept only. Names, operations and quantities are examples, not live data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PILLARS ================= -->
+<section id="pillars">
+  <div class="wrap">
+    <span class="sec-kicker reveal">Inside the Platform</span>
+    <h2 class="reveal">Three pillars, <em>engineered to interlock.</em></h2>
+
+    <article class="pillar">
+      <div class="pillar-media reveal">
+        <img src="https://images.pexels.com/photos/34622413/pexels-photo-34622413.jpeg?cs=srgb&dl=pexels-vaaridat-34622413.jpg&fm=jpg" alt="Aerial view of a vibrant vegetable market stall" loading="lazy" decoding="async">
+        <span class="pnum">01 · Prevent</span>
+      </div>
+      <div class="reveal">
+        <p class="pillar-tag">Stop waste before it starts</p>
+        <h3>Know what's expiring before it expires</h3>
+        <p>Savras watches inventory the moment it enters a kitchen or a store shelf, and forecasts demand so businesses buy exactly what they'll actually use.</p>
+        <ul class="feat-list">
+          <li>IoT fridge sensors &amp; app-based inventory track items nearing expiry or being thrown away</li>
+          <li>AI demand forecasting lets restaurants &amp; stores adjust portions, prices and menus</li>
+          <li>Home app sends expiry alerts and recipe suggestions based on what you already own</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="pillar flip">
+      <div class="pillar-media reveal">
+        <img src="https://www.loavesandfishesmn.org/wp-content/uploads/2026/10/loaves-fishes_home_bountiful-basket-chaska-1024x683.jpg" alt="Volunteers with baskets of rescued food for a community meal" loading="lazy" decoding="async">
+        <span class="pnum">02 · Redistribute</span>
+      </div>
+      <div class="reveal">
+        <p class="pillar-tag">Move surplus to people, not bins</p>
+        <h3>A real-time rescue marketplace</h3>
+        <p>Surplus from restaurants, shops, caterers, local marts and even retail giants like Reliance is matched in real time with those who can use it — tonight, not next week.</p>
+        <ul class="feat-list">
+          <li>Live matching with nearby NGOs, food banks and community kitchens</li>
+          <li>Customers buy discounted "rescue meals", turning surplus into revenue</li>
+          <li>Route optimization gets volunteers picking up and delivering fast</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="pillar">
+      <div class="pillar-media reveal">
+        <img src="https://thumbs.dreamstime.com/b/hands-cradle-dark-soil-supporting-vibrant-green-plant-symbolizing-growth-nurturing-nature-hands-holding-rich-soil-384475680.jpg" alt="Hands holding rich compost soil with a young green sprout" loading="lazy" decoding="async">
+        <span class="pnum">03 · Recycle</span>
+      </div>
+      <div class="reveal">
+        <p class="pillar-tag">Turn scraps into soil, energy &amp; feed</p>
+        <h3>Nothing inedible goes to landfill</h3>
+        <p>When food truly can't be eaten, Savras routes it to its highest-value second life — and shows every participant exactly what their waste became.</p>
+        <ul class="feat-list">
+          <li>Smart sorting routes waste to community composting, biogas plants or animal-feed processors</li>
+          <li>Impact dashboard shows meals saved and CO₂ avoided in real time</li>
+          <li>Reward points keep users engaged and make rescue a habit</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= PARTNERS ================= -->
+<section class="partners-sec" id="partners">
+  <div class="wrap">
+    <span class="sec-kicker reveal">Who The Loop Is For</span>
+    <h2 class="reveal">Everyone wins when <em>food finds people.</em></h2>
+    <p class="lede reveal">Savras is built for four kinds of members — each with a reason to join today, not someday.</p>
+
+    <div class="aud-grid">
+      <article class="aud a1 reveal">
+        <span class="ic" aria-hidden="true">🤝</span>
+        <span class="who">For NGOs &amp; Food Banks</span>
+        <h3>Predictable surplus, on time</h3>
+        <p>See nearby donors the moment food becomes available — and claim it before it expires.</p>
+        <ul>
+          <li>Real-time matching with donors around you</li>
+          <li>Route-optimized volunteer pickups</li>
+          <li>Impact reports for your own funders</li>
+        </ul>
+      </article>
+
+      <article class="aud a2 reveal">
+        <span class="ic" aria-hidden="true">🏬</span>
+        <span class="who">For Retail &amp; Marts</span>
+        <h3>From shelf-risk to ESG win</h3>
+        <p>Retailers such as Smart Bazaar, Reliance and local stores could use Savras to redirect suitable surplus. These are potential participants, not confirmed partners.</p>
+        <ul>
+          <li>AI markdowns before items expire</li>
+          <li>Automated surplus listings, one click</li>
+          <li>Audit-ready waste &amp; CO₂ ledger</li>
+        </ul>
+      </article>
+
+      <article class="aud a3 reveal">
+        <span class="ic" aria-hidden="true">🍽️</span>
+        <span class="who">For Restaurants &amp; Caterers</span>
+        <h3>Waste less, earn more</h3>
+        <p>Cook to forecast, not to guess — and sell tonight's surplus as tomorrow's rescue meals.</p>
+        <ul>
+          <li>Demand-forecast portions &amp; menus</li>
+          <li>Discounted "rescue meal" storefront</li>
+          <li>Same-night event surplus pickup</li>
+        </ul>
+      </article>
+
+      <article class="aud a4 reveal">
+        <span class="ic" aria-hidden="true">🏠</span>
+        <span class="who">For Families In Need</span>
+        <h3>Good food, zero stigma</h3>
+        <p>Free and discounted rescue meals nearby, claimed with dignity through a simple app.</p>
+        <ul>
+          <li>Find free rescue meals around you</li>
+          <li>Community kitchen partnerships</li>
+          <li>Every reward point feeds someone</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IMPACT DASHBOARD ================= -->
+<section class="dash-sec" id="impact">
+  <div class="wrap">
+    <span class="sec-kicker reveal">Measure What Matters</span>
+    <h2 class="reveal">Every meal rescued, <em>counted.</em><br>Every result, <em>measured responsibly.</em></h2>
+    <p class="lede reveal">The Savras dashboard turns rescue into data: meals donated, waste diverted and emissions avoided — the exact numbers a pilot needs to prove impact and scale.</p>
+
+    <div class="dash reveal" role="img" aria-label="Mock-up of the Savras impact dashboard">
+      <div class="dash-top">
+        <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span class="title">Savras · Impact Console / illustrative data</span>
+        <span class="live">Concept demo</span>
+      </div>
+      <div class="dash-kpis">
+        <div class="kpi"><div class="v" data-count="12840" data-suffix="">0</div><div class="l">Meals rescued</div></div>
+        <div class="kpi"><div class="v" data-count="4.2" data-decimals="1" data-suffix=" t">0</div><div class="l">Food diverted</div></div>
+        <div class="kpi"><div class="v" data-count="9.6" data-decimals="1" data-suffix=" t">0</div><div class="l">CO₂ avoided</div></div>
+        <div class="kpi"><div class="v" data-count="1560" data-suffix="">0</div><div class="l">Reward points earned</div></div>
+      </div>
+      <div class="dash-body">
+        <div class="dash-chart">
+          <h4>Rescue momentum · meals per week</h4>
+          <canvas id="chart" aria-hidden="true"></canvas>
+        </div>
+        <div class="dash-side">
+          <h4>Where the waste went</h4>
+          <div class="flow-row">
+            <div class="flow-item"><div class="fi-top"><b>🍽️ Donated meals</b><span>46%</span></div><div class="bar"><i data-w="46%"></i></div></div>
+            <div class="flow-item"><div class="fi-top"><b>🛒 Discounted rescue meals</b><span>28%</span></div><div class="bar"><i data-w="28%"></i></div></div>
+            <div class="flow-item"><div class="fi-top"><b>🌱 Composting</b><span>17%</span></div><div class="bar"><i data-w="17%"></i></div></div>
+            <div class="flow-item"><div class="fi-top"><b>⚡ Biogas energy</b><span>6%</span></div><div class="bar"><i data-w="6%"></i></div></div>
+            <div class="flow-item"><div class="fi-top"><b>🐄 Animal feed</b><span>3%</span></div><div class="bar"><i data-w="3%"></i></div></div>
+          </div>
+          <div class="points-pill">
+            <span class="star">🏅</span>
+            <div><b>+320 pts</b><br><span>this week — keep rescuing!</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ROADMAP ================= -->
+<section class="road-sec" id="roadmap">
+  <div class="wrap">
+    <span class="sec-kicker reveal">From Idea to Impact</span>
+    <h2 class="reveal">A pilot built to <em>prove, then scale.</em></h2>
+    <div class="timeline">
+      <div class="phase reveal">
+        <span class="ph">Phase 1 · Pilot</span>
+        <h3>Start small, start local</h3>
+        <p>Launch with a few restaurants, one charity and a local composting partner. Test food safety, collection costs and participation with the live Savras platform.</p>
+      </div>
+      <div class="phase reveal">
+        <span class="ph">Phase 2 · Learn &amp; Refine</span>
+        <h3>Let the dashboard lead</h3>
+        <p>Track meals donated and organic waste diverted. Fix friction in routes, matching and sorting. Reward the users who keep the loop spinning.</p>
+      </div>
+      <div class="phase reveal">
+        <span class="ph">Phase 3 · Expand</span>
+        <h3>Markets, schools &amp; events</h3>
+        <p>Scale the proven loop to vegetable markets, school canteens and large event venues — where surplus is biggest and hunger is closest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TECHFEST PROPOSAL ================= -->
+<section class="fest" id="techfest" aria-labelledby="fest-title">
+  <div class="wrap">
+    <span class="sec-kicker reveal">A proposal for Techfest 2026 · IIT Bombay</span>
+    <div class="fest-head">
+      <div>
+        <h2 id="fest-title" class="reveal">Big ideas.<br>Better <em>leftovers.</em></h2>
+        <span class="fest-badge reveal">Savras × a possible festival pilot</span>
+      </div>
+      <div class="fest-side reveal">If selected among the top 20 participants, founder Anish Chandra hopes to bring Savras to Techfest 2026 and turn the festival into a place to demonstrate a better food system.</div>
+    </div>
+    <p class="lede reveal">A festival brings people, food stalls and ideas together in one place. With the organisers’ permission and the right partners, that same energy could help prevent surplus, rescue safe food and recycle what cannot be eaten.</p>
+
+    <div class="fest-track">
+      <article class="fest-step reveal"><span class="stage">01 / Before the festival</span><h3>Plan for less waste.</h3><p>Invite willing vendors to estimate demand and record what they prepare. Agree on collection times, identify a local NGO and recycling partner, and brief a small volunteer team.</p></article>
+      <article class="fest-step reveal"><span class="stage">02 / During the festival</span><h3>Rescue while it’s fresh.</h3><p>Stall teams flag surplus early. An approved recipient confirms a pickup, and trained volunteers coordinate collection. Separately, visitors sort suitable scraps into clearly marked bins.</p></article>
+      <article class="fest-step reveal"><span class="stage">03 / After each day</span><h3>Count. Learn. Improve.</h3><p>Record edible food actually handed over and scraps accepted for processing. Review timing and contamination, then share a simple pilot report with partners.</p></article>
+    </div>
+
+    <div class="fest-grid">
+      <div class="fest-panel reveal"><span class="pillar-tag">Participation, not just presentation</span><h3>Make every visitor part of the loop.</h3><p>A small demo could make the idea tangible for judges, students and potential partners.</p>
+        <ul><li><b>Show the journey:</b> demonstrate a surplus listing, a mock NGO match and the handover process.</li><li><b>Invite the community:</b> a QR code could link to a project page explaining how vendors, NGOs, volunteers and students can take part.</li><li><b>Make sorting visible:</b> signs at food stalls could explain what belongs in each bin and why it matters.</li><li><b>Start a conversation:</b> invite feedback on food safety, logistics and how to scale responsibly.</li></ul>
+      </div>
+      <div class="fest-panel reveal"><span class="pillar-tag">An accountable pilot</span><h3>What we would measure.</h3><p>Start small with a few willing stalls. Set targets only after a baseline and partner capacity are known.</p>
+        <div class="fest-metrics"><div class="fest-metric"><strong>kg</strong><span>safe edible food accepted by recipients</span></div><div class="fest-metric"><strong>kg</strong><span>eligible scraps accepted by processors</span></div><div class="fest-metric"><strong>time</strong><span>from surplus alert to handover</span></div><div class="fest-metric"><strong>quality</strong><span>sorting contamination and partner feedback</span></div></div>
+        <p class="fest-note">Use dated records and avoid double-counting. Estimate emissions only when an appropriate, transparent method is agreed.</p>
+      </div>
+    </div>
+    <div class="fest-callout reveal"><div><h3>The right people make this possible.</h3><p>We’d seek permission from Techfest organisers, participating vendors, a food-safety lead, an NGO or food bank, volunteers and an approved composting or biogas partner. Prepared food needs safe storage, time and temperature checks, and local food-safety compliance. Unsafe or unverified food must not be donated; scraps go only to a processor that accepts them.</p></div><a href="#join">Explore joining ↗</a></div>
+    <p class="fest-note reveal">This is a proposed initiative, not a confirmed Techfest programme, partnership or invitation. Selection, permissions and partner participation remain to be confirmed.</p>
+  </div>
+</section>
+
+<!-- ================= FOUNDER ================= -->
+<section class="founder-sec" id="founder">
+  <div class="wrap">
+    <span class="sec-kicker reveal">The Founder</span>
+    <h2 class="reveal">Built by someone who <em>couldn't look away.</em></h2>
+    <div class="founder-grid">
+      <div class="founder-card reveal">
+        <div class="founder-mono" role="img" aria-label="Monogram AC for founder Anish Chandra"></div>
+        <div class="orbit" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="reveal">
+        <p class="founder-quote">Savras is an initiative by <b>Anish Chandra</b>, built around a simple ambition: help good food reach people and give unavoidable scraps a useful next life.</p>
+        <div class="founder-meta">
+          <div>
+            <div class="founder-name">Anish Chandra</div>
+            <div class="founder-role">Founder · Savras</div>
+          </div>
+          <span class="sep" aria-hidden="true"></span>
+          <span class="founder-tag">Designed &amp; built end-to-end</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONCLUSION ================= -->
+<section class="concl-sec" id="conclusion">
+  <div class="wrap">
+    <span class="sec-kicker reveal" style="justify-content:center">Why Savras Wins</span>
+    <h2 class="reveal">Two missions. <em>One platform.</em></h2>
+    <p class="big reveal">Savras helps edible surplus reach people — and turns suitable scraps into useful resources. Preventing, redistributing and recycling in a single loop means every kilo of food has somewhere better to go than a landfill.</p>
+    <p class="big reveal">Savras welcomes restaurants, NGOs, volunteers and households to imagine a more responsible food system together.</p>
+    <div class="join-band reveal" id="join">
+      <div>
+        <h3>Ready to <em style="color:var(--lime)">join the loop?</em></h3>
+        <p>Restaurants, NGOs, volunteers and households all have a part to play. Registration is not yet connected on this preview.</p>
+      </div>
+      <div>
+        <form class="join-form" id="joinForm" novalidate>
+          <a class="btn-primary" href="#partners">Explore ways to participate →</a>
+        </form>
+        <p class="join-msg" id="joinMsg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="cta-note reveal">Edible food feeds people · Inedible food becomes soil &amp; energy</p>
+  </div>
+</section>
+
+<footer>
+  <span class="f-logo">🌿 Savras</span>
+  <span>Founded by <strong style="color:var(--ink)">Anish Chandra</strong> · For the challenge: <strong style="color:var(--ink)">Food Waste → Recycling &amp; Reuse</strong></span>
+  <span>Designed for <strong style="color:var(--lime)">savras.site</strong></span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- Illustrative ticker based on UNEP 2022 estimate of 1.05 billion tonnes ---- */
+  var tickerEl = document.getElementById("ticker");
+  var start = Date.now();
+  function tick(){
+    var seconds = (Date.now() - start) / 1000;
+    tickerEl.textContent = (seconds * 33.30).toLocaleString("en-US", {
+      minimumFractionDigits: 1, maximumFractionDigits: 1
+    });
+    requestAnimationFrame(tick);
+  }
+  if (tickerEl) requestAnimationFrame(tick);
+
+  /* ---- GSAP reveals ---- */
+  if (window.gsap && window.ScrollTrigger && !reduceMotion){
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.utils.toArray(".reveal").forEach(function(el){
+      gsap.to(el, {
+        opacity: 1, y: 0, duration: 1, ease: "power3.out",
+        scrollTrigger: { trigger: el, start: "top 88%" }
+      });
+    });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){
+      el.style.opacity = 1; el.style.transform = "none";
+    });
+  }
+
+  /* ---- Count-up numbers ---- */
+  function formatNum(v, decimals){
+    return v.toLocaleString("en-US", {minimumFractionDigits: decimals, maximumFractionDigits: decimals});
+  }
+  function runCounters(scope){
+    scope.querySelectorAll("[data-count]").forEach(function(el){
+      var target = parseFloat(el.getAttribute("data-count"));
+      var decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+      var suffix = el.getAttribute("data-suffix") || "";
+      var range = el.getAttribute("data-range");
+      var finalText = (range ? target + "–" + range : formatNum(target, decimals)) + suffix;
+      if (reduceMotion || !window.gsap || !window.ScrollTrigger){ el.textContent = finalText; return; }
+      var obj = {v: 0};
+      gsap.to(obj, {
+        v: target, duration: 1.8, ease: "power2.out",
+        scrollTrigger: { trigger: el, start: "top 90%" },
+        onUpdate: function(){ el.textContent = formatNum(obj.v, decimals) + suffix; },
+        onComplete: function(){ el.textContent = finalText; }
+      });
+    });
+  }
+  if (window.gsap && window.ScrollTrigger && !reduceMotion){ gsap.registerPlugin(ScrollTrigger); }
+  runCounters(document);
+
+  /* ---- Dashboard bars ---- */
+  var bars = document.querySelectorAll(".bar i");
+  if ("IntersectionObserver" in window && !reduceMotion){
+    var barObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){
+          var el = e.target;
+          el.style.width = el.getAttribute("data-w");
+          barObs.unobserve(el);
+        }
+      });
+    }, {threshold: .4});
+    bars.forEach(function(b){ barObs.observe(b); });
+  } else {
+    bars.forEach(function(b){ b.style.width = b.getAttribute("data-w"); });
+  }
+
+  /* ---- Scroll progress bar ---- */
+  var progress = document.getElementById("scrollProgress");
+  if (progress){
+    var onScroll = function(){
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    };
+    window.addEventListener("scroll", onScroll, {passive:true});
+    onScroll();
+  }
+
+  /* ---- Hero line entrance ---- */
+  var heroLines = document.querySelectorAll(".hl");
+  if (window.gsap && !reduceMotion){
+    gsap.from(heroLines, {y: 70, opacity: 0, duration: 1.1, ease: "power4.out", stagger: .14, delay: .15});
+    gsap.to(".hero-img", {yPercent: -9, ease: "none", scrollTrigger: {trigger: "header", start: "top top", end: "bottom top", scrub: true}});
+  }
+
+  /* ---- Terminal typing ---- */
+  var termLines = [
+    {t: "$ savras scan --store smart-bazar-014", c: "ln-c"},
+    {t: "✓ IoT shelf sensors online · 1,240 SKUs tracked", c: ""},
+    {t: "⚠ 3 items expiring within 36h · 41.2 kg surplus", c: "ln-w"},
+    {t: "$ savras forecast --demand", c: "ln-c"},
+    {t: "✓ AI model v4.2 · example forecast · menus reviewed", c: ""},
+    {t: "$ savras match --surplus", c: "ln-c"},
+    {t: "→ example NGO match · 2.1 km away", c: ""},
+    {t: "→ Volunteer route optimized · pickup 19:30", c: ""},
+    {t: "✓ 124 meals rescued · 86 kg CO₂ avoided", c: ""},
+    {t: "$ savras recycle --inedible", c: "ln-c"},
+    {t: "→ routed: compost 60% · biogas 40% · landfill 0%", c: ""}
+  ];
+  var termBody = document.getElementById("termBody");
+  var termCursor = document.getElementById("termCursor");
+  function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+  async function runTerminal(){
+    if (!termBody) return;
+    if (reduceMotion){
+      termLines.forEach(function(l){
+        var d = document.createElement("div");
+        if (l.c) d.className = l.c;
+        d.textContent = l.t;
+        termBody.insertBefore(d, termCursor);
+      });
+      return;
+    }
+    while (true){
+      while (termBody.children.length > 1){
+        var first = termBody.firstChild;
+        if (first === termCursor) break;
+        termBody.removeChild(first);
+      }
+      for (var i = 0; i < termLines.length; i++){
+        var l = termLines[i];
+        var line = document.createElement("div");
+        if (l.c) line.className = l.c;
+        termBody.insertBefore(line, termCursor);
+        for (var j = 0; j < l.t.length; j++){
+          line.textContent = l.t.slice(0, j + 1);
+          await sleep(16 + Math.random() * 22);
+        }
+        await sleep(l.t.charAt(0) === "$" ? 420 : 300);
+      }
+      await sleep(5000);
+    }
+  }
+  runTerminal();
+
+  /* ---- Join form ---- */
+  var form = document.getElementById("joinForm");
+  if (form){
+    form.addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var email = document.getElementById("joinEmail");
+      var msg = document.getElementById("joinMsg");
+      var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+      if (ok){
+        msg.textContent = "🌿 Welcome to the loop, " + email.value.trim() + " — you're in.";
+        email.value = "";
+      } else {
+        msg.textContent = "Please enter a valid email address.";
+        msg.style.color = "#ff7a59";
+      }
+    });
+  }
+
+  /* ---- Impact chart ---- */
+  var canvas = document.getElementById("chart");
+  if (canvas && window.Chart){
+    var grad = canvas.getContext("2d").createLinearGradient(0, 0, 0, 260);
+    grad.addColorStop(0, "rgba(200,241,105,.35)");
+    grad.addColorStop(1, "rgba(200,241,105,0)");
+    new Chart(canvas, {
+      type: "line",
+      data: {
+        labels: ["W1","W2","W3","W4","W5","W6","W7","W8","W9","W10"],
+        datasets: [{
+          label: "Meals rescued",
+          data: [420, 610, 880, 760, 1120, 1450, 1680, 1520, 2050, 2350],
+          borderColor: "#c8f169",
+          backgroundColor: grad,
+          fill: true,
+          tension: .4,
+          pointBackgroundColor: "#c8f169",
+          pointRadius: 4,
+          borderWidth: 2.5
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: "#9db39b" }, grid: { display: false } },
+          y: { ticks: { color: "#9db39b" }, grid: { color: "rgba(200,241,105,.08)" }, beginAtZero: true }
+        },
+        animation: reduceMotion ? false : { duration: 1600, easing: "easeOutQuart" }
+      }
+    });
+  }
+})();
+</script>
+<script>
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && window.parent !== window) {
+    window.parent.postMessage({ type: 'close-fullscreen' }, '*');
+  }
+});
+</script>
+<!-- broken-img-handler -->
+<script>
+(function(){
+  if(window.__brokenImgHandler)return;
+  window.__brokenImgHandler=true;
+  var MAX=5,DELAYS=[2000,4000,8000,16000,32000];
+  var TOKEN=/^__(?:IMG|EMBED)_[a-zA-Z0-9_-]+__/;
+  var SENTINEL=new RegExp('^/api/published/[^/]+/(?:assets|embeds)/[^/?#]*-missing(?:[?#]|$)');
+  var NOISE=/^[\s\u2018\u2019\u201c\u201d]+|[\s\u2018\u2019\u201c\u201d]+$/g;
+  function canSrcEverResolve(src){
+    var bare=src.replace(NOISE,'');
+    return !TOKEN.test(bare)&&!SENTINEL.test(bare);
+  }
+  document.addEventListener('error',function(e){
+    var img=e.target;
+    if(!img||img.tagName!=='IMG')return;
+    var liveSrc=img.getAttribute('src');
+    var src=img.dataset.haOriginalSrc||liveSrc;
+    if(!src)return;
+    if(img.dataset.haOriginalSrc&&liveSrc&&liveSrc!==img.dataset.haOriginalSrc&&liveSrc.indexOf('_r=')<0){src=liveSrc;img.dataset.haOriginalSrc=src;img.dataset.haRetryCount='0'}
+    else if(!img.dataset.haOriginalSrc){img.dataset.haOriginalSrc=src}
+    var attempt=canSrcEverResolve(src)?parseInt(img.dataset.haRetryCount||'0',10):MAX;
+    if(img.dataset.haPhId){var old=document.getElementById(img.dataset.haPhId);if(old)old.remove()}
+    var ph=document.createElement('div');
+    ph.className='ha-img-placeholder'+(attempt>=MAX?' ha-failed':'');
+    ph.id='ha-ph-'+window.crypto.getRandomValues(new Uint32Array(2)).join('-');
+    var w=img.getAttribute('width');var h=img.getAttribute('height');
+    if(w)ph.style.width=w+(isNaN(Number(w))?'':'px');
+    else if(img.style.width)ph.style.width=img.style.width;
+    else if(img.width>1)ph.style.width=img.width+'px';
+    if(h)ph.style.height=h+(isNaN(Number(h))?'':'px');
+    else if(img.style.height)ph.style.height=img.style.height;
+    else if(img.height>1)ph.style.height=img.height+'px';
+    ph.textContent=attempt>=MAX?'Image unavailable':'Loading image\u2026';
+    img.dataset.haPhId=ph.id;
+    if(img.dataset.haOrigDisplay==null)img.dataset.haOrigDisplay=img.style.display||'';
+    img.style.display='none';
+    img.insertAdjacentElement('afterend',ph);
+    if(attempt<MAX){
+      img.dataset.haRetryCount=String(attempt+1);
+      setTimeout(function(){
+        if(!img.isConnected)return;
+        if(img.dataset.haOriginalSrc!==src)return;
+        if(img.complete&&img.naturalWidth>0)return;
+        var curSrc=img.getAttribute('src');
+        if(curSrc&&curSrc.indexOf(src)!==0)return;
+        var fresh=src+(src.indexOf('?')>=0?'&':'?')+'_r='+(attempt+1)+'_'+Date.now();
+        img.src=fresh;
+      },DELAYS[attempt]);
+    }
+  },true);
+  document.addEventListener('load',function(e){
+    var img=e.target;
+    if(!img||img.tagName!=='IMG')return;
+    if(img.dataset.haPhId){
+      var ph=document.getElementById(img.dataset.haPhId);
+      if(ph)ph.remove();
+      delete img.dataset.haPhId;
+      img.style.display=img.dataset.haOrigDisplay||'';
+      delete img.dataset.haOrigDisplay;
+      delete img.dataset.haOriginalSrc;
+      delete img.dataset.haRetryCount;
+    }
+  },true);
+})();
+</script>
+</body>
+</html>
